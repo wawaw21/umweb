@@ -1,0 +1,422 @@
+import React, { useState, useEffect } from 'react';
+import { ShoppingCart, ChefHat, Leaf, ShieldCheck, Star, ChevronRight, Menu, X, PlayCircle } from 'lucide-react';
+
+export default function App() {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  // Handle scroll effect for navbar
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 50) {
+        setIsScrolled(true);
+      } else {
+        setIsScrolled(false);
+      }
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const recipes = [
+    {
+      title: "Nasi Goreng Spesial Umma",
+      time: "15 Menit",
+      image: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&q=80&w=800",
+      difficulty: "Mudah"
+    },
+    {
+      title: "Sup Ayam Rempah Gurih",
+      time: "45 Menit",
+      image: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&q=80&w=800",
+      difficulty: "Sedang"
+    },
+    {
+      title: "Tumis Sayur Bawang Putih",
+      time: "10 Menit",
+      image: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&q=80&w=800",
+      difficulty: "Mudah"
+    }
+  ];
+
+  return (
+    <div className="min-h-screen bg-slate-50 font-sans text-slate-800 selection:bg-orange-200 selection:text-orange-900">
+      
+      {/* Navigation */}
+      <nav className={`fixed w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-white/90 backdrop-blur-md shadow-sm py-3' : 'bg-transparent py-5'}`}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
+          <div className="flex items-center gap-2 cursor-pointer">
+            <div className="w-10 h-10 bg-gradient-to-br from-red-600 to-orange-500 rounded-full flex items-center justify-center shadow-lg">
+              <span className="text-white font-bold text-xl italic">U</span>
+            </div>
+            <span className={`text-2xl font-black tracking-tight ${isScrolled ? 'text-slate-900' : 'text-slate-900'}`}>
+              UMMA<span className="text-red-600">.</span>
+            </span>
+          </div>
+
+          {/* Desktop Menu */}
+          <div className="hidden md:flex items-center gap-8 font-medium">
+            <a href="#home" className="hover:text-red-600 transition-colors">Beranda</a>
+            <a href="#benefits" className="hover:text-red-600 transition-colors">Keunggulan</a>
+            <a href="#products" className="hover:text-red-600 transition-colors">Produk</a>
+            <a href="#recipes" className="hover:text-red-600 transition-colors">Resep</a>
+            <button className="bg-red-600 hover:bg-red-700 text-white px-6 py-2.5 rounded-full flex items-center gap-2 transition-all hover:shadow-lg hover:-translate-y-0.5">
+              <ShoppingCart size={18} />
+              <span>Beli Sekarang</span>
+            </button>
+          </div>
+
+          {/* Mobile Toggle */}
+          <button className="md:hidden p-2 text-slate-600" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
+
+        {/* Mobile Menu */}
+        {mobileMenuOpen && (
+          <div className="md:hidden absolute top-full left-0 w-full bg-white shadow-xl py-4 flex flex-col items-center gap-4 border-t border-slate-100">
+            <a href="#home" className="text-slate-700 font-medium w-full text-center py-2" onClick={() => setMobileMenuOpen(false)}>Beranda</a>
+            <a href="#benefits" className="text-slate-700 font-medium w-full text-center py-2" onClick={() => setMobileMenuOpen(false)}>Keunggulan</a>
+            <a href="#products" className="text-slate-700 font-medium w-full text-center py-2" onClick={() => setMobileMenuOpen(false)}>Produk</a>
+            <a href="#recipes" className="text-slate-700 font-medium w-full text-center py-2" onClick={() => setMobileMenuOpen(false)}>Resep</a>
+            <button className="bg-red-600 text-white px-8 py-3 rounded-full flex items-center gap-2 mt-2">
+              <ShoppingCart size={18} />
+              <span>Beli Sekarang</span>
+            </button>
+          </div>
+        )}
+      </nav>
+
+      {/* Hero Section */}
+      <section id="home" className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        {/* Abstract Background Shapes */}
+        <div className="absolute top-0 right-0 w-1/2 h-full bg-orange-100/50 rounded-bl-[100px] -z-10 blur-3xl"></div>
+        <div className="absolute -top-20 -left-20 w-96 h-96 bg-red-100/50 rounded-full -z-10 blur-3xl"></div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="space-y-8 relative z-10">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange-100 text-orange-700 font-medium text-sm">
+                <Star size={16} className="fill-orange-500 text-orange-500" />
+                <span>Pilihan #1 Ibu Pintar Indonesia</span>
+              </div>
+              <h1 className="text-5xl lg:text-7xl font-black leading-[1.1] tracking-tight text-slate-900">
+                Rahasia <br/>
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-600 to-orange-500">
+                  Lezatnya
+                </span><br/>
+                Masakan Rumah
+              </h1>
+              <p className="text-lg text-slate-600 leading-relaxed max-w-lg">
+                Umma Gourmet Powder menghadirkan rasa umami yang kaya dan otentik. Terbuat dari bahan pilihan untuk menyempurnakan setiap suapan masakan Anda.
+              </p>
+              <div className="flex flex-wrap gap-4">
+                <button className="bg-gradient-to-r from-red-600 to-orange-500 hover:from-red-700 hover:to-orange-600 text-white px-8 py-4 rounded-full font-bold text-lg shadow-lg shadow-orange-500/30 transition-all hover:shadow-orange-500/50 hover:-translate-y-1 flex items-center gap-2">
+                  Dapatkan Promo <ChevronRight size={20} />
+                </button>
+                <button className="bg-white hover:bg-slate-50 text-slate-800 px-8 py-4 rounded-full font-bold text-lg border border-slate-200 shadow-sm transition-all hover:-translate-y-1 flex items-center gap-2">
+                  <PlayCircle size={20} className="text-red-500" /> Lihat Video
+                </button>
+              </div>
+              
+              {/* Quick Stats */}
+              <div className="grid grid-cols-3 gap-6 pt-8 border-t border-slate-200 mt-8">
+                <div>
+                  <h4 className="text-3xl font-black text-slate-900">10k+</h4>
+                  <p className="text-sm text-slate-500 font-medium">Keluarga Bahagia</p>
+                </div>
+                <div>
+                  <h4 className="text-3xl font-black text-slate-900">100%</h4>
+                  <p className="text-sm text-slate-500 font-medium">Bahan Alami</p>
+                </div>
+                <div>
+                  <h4 className="text-3xl font-black text-slate-900">5.0</h4>
+                  <p className="text-sm text-slate-500 font-medium">Rating Toko</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Hero Image Group */}
+            <div className="relative">
+              <div className="relative rounded-[2rem] overflow-hidden shadow-2xl transform lg:rotate-2 transition-transform hover:rotate-0 duration-500 border-8 border-white">
+                <img 
+                  src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&q=80&w=1000" 
+                  alt="Masakan lezat dengan Umma MSG" 
+                  className="w-full h-[500px] object-cover"
+                />
+                {/* Overlay gradient */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                <div className="absolute bottom-6 left-6 right-6">
+                  <div className="bg-white/90 backdrop-blur rounded-xl p-4 flex items-center gap-4 shadow-lg">
+                    <div className="bg-green-100 p-3 rounded-full text-green-600">
+                      <ShieldCheck size={24} />
+                    </div>
+                    <div>
+                      <h4 className="font-bold text-slate-900">Halal & Tersertifikasi</h4>
+                      <p className="text-sm text-slate-600">Aman untuk konsumsi keluarga setiap hari</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Floating Element */}
+              <div className="absolute -top-10 -right-10 bg-white p-4 rounded-2xl shadow-xl border border-slate-100 hidden md:block animate-bounce" style={{ animationDuration: '3s' }}>
+                <div className="flex gap-1 mb-1">
+                  {[...Array(5)].map((_, i) => <Star key={i} size={16} className="fill-orange-400 text-orange-400" />)}
+                </div>
+                <p className="text-sm font-bold text-slate-800">"Gurihnya pas, nggak bikin haus!"</p>
+                <p className="text-xs text-slate-500 mt-1">- Bunda Rina, Jakarta</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Product Benefits */}
+      <section id="benefits" className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <h2 className="text-red-600 font-bold tracking-wider uppercase text-sm mb-3">Kenapa Memilih Umma?</h2>
+            <h3 className="text-3xl md:text-4xl font-black text-slate-900 mb-6">Inovasi Rasa Tanpa Kompromi</h3>
+            <p className="text-slate-600 text-lg">
+              Kami percaya bahwa makanan lezat berawal dari bumbu yang berkualitas. Umma Gourmet Powder diproses dengan teknologi modern untuk menjaga keaslian rasa.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {[
+              {
+                icon: <Leaf size={32} />,
+                title: "Ekstrak Bahan Alami",
+                desc: "Terbuat dari fermentasi tetes tebu murni, memberikan rasa gurih alami yang tidak berlebihan.",
+                color: "bg-green-100 text-green-600"
+              },
+              {
+                icon: <ChefHat size={32} />,
+                title: "Keseimbangan Umami",
+                desc: "Hanya butuh sejumput kecil untuk membangkitkan aroma dan cita rasa asli masakan Anda.",
+                color: "bg-orange-100 text-orange-600"
+              },
+              {
+                icon: <ShieldCheck size={32} />,
+                title: "Kualitas Premium",
+                desc: "Diproses di pabrik berstandar internasional, higienis, dan 100% tersertifikasi Halal MUI.",
+                color: "bg-blue-100 text-blue-600"
+              }
+            ].map((feature, idx) => (
+              <div key={idx} className="bg-slate-50 rounded-3xl p-8 hover:bg-white hover:shadow-xl transition-all duration-300 border border-slate-100 hover:-translate-y-2 group">
+                <div className={`w-16 h-16 rounded-2xl ${feature.color} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform`}>
+                  {feature.icon}
+                </div>
+                <h4 className="text-xl font-bold text-slate-900 mb-3">{feature.title}</h4>
+                <p className="text-slate-600 leading-relaxed">{feature.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Our Products Section */}
+      <section id="products" className="py-20 bg-slate-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <h2 className="text-red-600 font-bold tracking-wider uppercase text-sm mb-3">Katalog Produk</h2>
+            <h3 className="text-3xl md:text-4xl font-black text-slate-900 mb-6">Persembahan CV CHENATA BOGA NUSANTARA</h3>
+            <p className="text-slate-600 text-lg">
+              Mulai dari penyedap rasa andalan hingga berbagai inovasi bumbu dapur yang sedang kami siapkan untuk melengkapi kreasi masakan keluarga Anda.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+            {/* Main Product */}
+            <div className="bg-white rounded-[2rem] shadow-lg border border-slate-100 overflow-hidden group hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 flex flex-col">
+              <div className="relative h-64 overflow-hidden bg-slate-100">
+                {/* Gambar placeholder MSG/Bubuk Bumbu */}
+                <img 
+                  src="https://images.unsplash.com/photo-1621236378699-8597faf6a176?auto=format&fit=crop&q=80&w=800" 
+                  alt="Umma Gourmet Powder" 
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute top-4 left-4">
+                  <span className="bg-red-600 text-white font-bold text-xs px-3 py-1.5 rounded-full shadow-md">
+                    Produk Utama
+                  </span>
+                </div>
+              </div>
+              <div className="p-8 flex flex-col flex-grow justify-between">
+                <div>
+                  <h4 className="text-2xl font-black text-slate-900 mb-3">Umma Gourmet Powder</h4>
+                  <p className="text-slate-600 mb-6 leading-relaxed">
+                    Penyedap rasa generasi baru yang mengutamakan keseimbangan rasa umami otentik. Cocok untuk aneka tumisan, sup, dan marinasi daging. Aman dikonsumsi keluarga setiap hari.
+                  </p>
+                  <div className="flex items-center gap-2 mb-8">
+                    <span className="bg-orange-100 text-orange-700 text-xs font-bold px-3 py-1 rounded-full">Kemasan 250g</span>
+                    <span className="bg-orange-100 text-orange-700 text-xs font-bold px-3 py-1 rounded-full">Kemasan 500g</span>
+                  </div>
+                </div>
+                <button className="bg-red-600 hover:bg-red-700 text-white w-full py-4 rounded-xl font-bold transition-colors flex justify-center items-center gap-2">
+                  <ShoppingCart size={20} /> Beli Sekarang
+                </button>
+              </div>
+            </div>
+
+            {/* Coming Soon Product */}
+            <div className="bg-white rounded-[2rem] shadow-md border border-slate-100 overflow-hidden flex flex-col relative">
+              <div className="relative h-64 overflow-hidden bg-slate-200">
+                {/* Gambar placeholder bumbu/dapur yang diblur */}
+                <img 
+                  src="https://images.unsplash.com/photo-1556910103-1c02745a8728?auto=format&fit=crop&q=80&w=800" 
+                  alt="Produk Baru Segera Hadir" 
+                  className="w-full h-full object-cover blur-[6px] scale-105 grayscale-[30%]"
+                />
+                {/* Overlay Hitam Transparan */}
+                <div className="absolute inset-0 bg-slate-900/40 flex items-center justify-center backdrop-blur-[2px]">
+                  <div className="bg-white/90 backdrop-blur-md px-6 py-3 rounded-full flex items-center gap-2 shadow-xl transform -rotate-2">
+                    <ChefHat size={20} className="text-slate-700" />
+                    <span className="text-slate-900 font-bold tracking-wide uppercase text-sm">Segera Hadir</span>
+                  </div>
+                </div>
+              </div>
+              <div className="p-8 flex flex-col flex-grow justify-center text-center opacity-80">
+                <h4 className="text-2xl font-bold text-slate-900 mb-3">Inovasi Bumbu Nusantara</h4>
+                <p className="text-slate-600 mb-6 leading-relaxed">
+                  Tim R&D CV CHENATA BOGA NUSANTARA sedang meracik inovasi produk selanjutnya. Varian rasa baru yang akan semakin melengkapi koleksi dapur Anda. Nantikan kejutannya!
+                </p>
+                <div className="w-full py-4 rounded-xl font-bold bg-slate-100 text-slate-400 cursor-not-allowed border border-slate-200 border-dashed">
+                  Nantikan Peluncurannya
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Recipes Section */}
+      <section id="recipes" className="py-20 bg-slate-900 text-white overflow-hidden relative">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-red-600/20 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-0 left-0 w-96 h-96 bg-orange-500/20 rounded-full blur-3xl"></div>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+            <div className="max-w-2xl">
+              <h2 className="text-orange-400 font-bold tracking-wider uppercase text-sm mb-3">Dapur Umma</h2>
+              <h3 className="text-3xl md:text-5xl font-black mb-6">Inspirasi Menu Harian</h3>
+              <p className="text-slate-400 text-lg">
+                Bingung mau masak apa hari ini? Intip kreasi resep spesial yang pastinya jadi favorit keluarga dengan sentuhan keajaiban Umma MSG.
+              </p>
+            </div>
+            <button className="text-white border border-white/30 hover:bg-white hover:text-slate-900 px-6 py-3 rounded-full font-medium transition-colors flex items-center gap-2 whitespace-nowrap">
+              Lihat Semua Resep <ChevronRight size={18} />
+            </button>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {recipes.map((recipe, idx) => (
+              <div key={idx} className="group relative rounded-3xl overflow-hidden cursor-pointer">
+                <div className="aspect-[4/5] overflow-hidden">
+                  <img 
+                    src={recipe.image} 
+                    alt={recipe.title} 
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                  />
+                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/40 to-transparent flex flex-col justify-end p-6">
+                  <div className="flex gap-3 mb-3">
+                    <span className="bg-white/20 backdrop-blur text-white text-xs font-medium px-3 py-1 rounded-full">
+                      {recipe.time}
+                    </span>
+                    <span className="bg-orange-500 text-white text-xs font-medium px-3 py-1 rounded-full">
+                      {recipe.difficulty}
+                    </span>
+                  </div>
+                  <h4 className="text-2xl font-bold text-white mb-2 group-hover:text-orange-400 transition-colors">{recipe.title}</h4>
+                  <div className="w-0 h-1 bg-orange-500 group-hover:w-16 transition-all duration-300"></div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-24 bg-white relative overflow-hidden">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+          <div className="bg-gradient-to-br from-red-50 to-orange-50 rounded-[3rem] p-8 md:p-16 border border-red-100 shadow-2xl relative overflow-hidden">
+            <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-red-500 to-orange-500"></div>
+            
+            <h2 className="text-3xl md:text-5xl font-black text-slate-900 mb-6">
+              Siap Meningkatkan <br/>Cita Rasa Masakanmu?
+            </h2>
+            <p className="text-slate-600 text-lg mb-10 max-w-2xl mx-auto">
+              Jadilah bagian dari ribuan ibu yang telah membuktikan kelezatan rahasia masakan rumah dengan Umma Gourmet Powder. Tersedia di berbagai supermarket dan *e-commerce* kesayangan Anda.
+            </p>
+            
+            <div className="flex flex-col sm:flex-row justify-center gap-4">
+              <button className="bg-slate-900 hover:bg-slate-800 text-white px-8 py-4 rounded-full font-bold text-lg shadow-lg transition-all hover:-translate-y-1 flex items-center justify-center gap-2">
+                Beli di Tokopedia
+              </button>
+              <button className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-4 rounded-full font-bold text-lg shadow-lg shadow-orange-500/30 transition-all hover:-translate-y-1 flex items-center justify-center gap-2">
+                Beli di Shopee
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-slate-50 pt-16 pb-8 border-t border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-4 gap-12 mb-12">
+            <div className="col-span-1 md:col-span-2">
+              <div className="flex items-center gap-2 mb-6">
+                <div className="w-8 h-8 bg-gradient-to-br from-red-600 to-orange-500 rounded-full flex items-center justify-center">
+                  <span className="text-white font-bold text-sm italic">U</span>
+                </div>
+                <span className="text-xl font-black tracking-tight text-slate-900">
+                  UMMA<span className="text-red-600">.</span>
+                </span>
+              </div>
+              <p className="text-slate-500 max-w-md">
+                UMMA Gourmet Powder adalah mahakarya dari <strong>CV CHENATA BOGA NUSANTARA</strong>. Kami berkomitmen menghadirkan inovasi bumbu dapur berkualitas untuk keluarga Indonesia.
+              </p>
+            </div>
+            
+            <div>
+              <h4 className="font-bold text-slate-900 mb-4">Eksplor</h4>
+              <ul className="space-y-3">
+                <li><a href="#" className="text-slate-500 hover:text-red-600">Tentang Kami</a></li>
+                <li><a href="#" className="text-slate-500 hover:text-red-600">Produk</a></li>
+                <li><a href="#" className="text-slate-500 hover:text-red-600">Kumpulan Resep</a></li>
+                <li><a href="#" className="text-slate-500 hover:text-red-600">Artikel Kuliner</a></li>
+              </ul>
+            </div>
+            
+            <div>
+              <h4 className="font-bold text-slate-900 mb-4">Hubungi Kami</h4>
+              <ul className="space-y-3">
+                <li className="text-slate-500">cs@ummamsg.co.id</li>
+                <li className="text-slate-500">0800-1-234-567</li>
+                <li className="text-slate-500 pt-2 font-medium">Ikuti Kami:</li>
+                <li className="flex gap-4">
+                  <a href="#" className="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center hover:bg-red-500 hover:text-white transition-colors">IG</a>
+                  <a href="#" className="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center hover:bg-blue-600 hover:text-white transition-colors">FB</a>
+                  <a href="#" className="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center hover:bg-slate-900 hover:text-white transition-colors">TT</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+          
+          <div className="pt-8 border-t border-slate-200 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p className="text-slate-400 text-sm">
+              © {new Date().getFullYear()} CV CHENATA BOGA NUSANTARA. Hak Cipta Dilindungi.
+            </p>
+            <div className="flex gap-4 text-sm text-slate-400">
+              <a href="#" className="hover:text-slate-900">Syarat & Ketentuan</a>
+              <a href="#" className="hover:text-slate-900">Kebijakan Privasi</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
